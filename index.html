@@ -260,6 +260,874 @@ html, body {
 }
 </style>
 
+  
+<!-- =========================================================
+ REBMSC ULTRA MOTION GRAPHICS SYSTEM
+ Version 1.0 | Add before </body>
+ Existing website content remains unchanged.
+========================================================= -->
+
+<style id="rebmsc-ultra-motion">
+
+/* ---------- 01. GLOBAL MOTION FOUNDATION ---------- */
+
+:root {
+  --motion-green: #0b6848;
+  --motion-gold: #d8b66e;
+  --motion-glow: rgba(13, 110, 75, .18);
+  --motion-speed: .65s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+body.motion-ready {
+  isolation: isolate;
+}
+
+::selection {
+  background: #c9a45b;
+  color: #082c20;
+}
+
+/* ---------- 02. AMBIENT BACKGROUND ---------- */
+
+#rebmsc-motion-atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .65;
+}
+
+.motion-orb {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(75px);
+  opacity: .13;
+  background: #0b8b5c;
+  animation: motionOrb 18s ease-in-out infinite alternate;
+}
+
+.motion-orb.orb-two {
+  width: 260px;
+  height: 260px;
+  right: 3%;
+  top: 30%;
+  background: #d5ad5d;
+  animation-delay: -6s;
+  animation-duration: 22s;
+}
+
+.motion-orb.orb-three {
+  left: 30%;
+  bottom: -10%;
+  width: 300px;
+  height: 300px;
+  background: #247b9a;
+  animation-delay: -10s;
+}
+
+@keyframes motionOrb {
+  0% {
+    transform: translate3d(-30px, -20px, 0) scale(.85);
+  }
+  50% {
+    transform: translate3d(70px, 40px, 0) scale(1.15);
+  }
+  100% {
+    transform: translate3d(-10px, 80px, 0) scale(.95);
+  }
+}
+
+/* ---------- 03. HERO SECTION ---------- */
+
+.hero {
+  isolation: isolate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      circle at 15% 25%,
+      rgba(255,255,255,.12),
+      transparent 28%
+    ),
+    linear-gradient(
+      120deg,
+      transparent 30%,
+      rgba(255,255,255,.055),
+      transparent 70%
+    );
+  background-size: 100% 100%, 220% 100%;
+  animation: heroLightSweep 12s ease-in-out infinite;
+}
+
+@keyframes heroLightSweep {
+  0%, 100% {
+    background-position: 0 0, -150% 0;
+  }
+  50% {
+    background-position: 0 0, 150% 0;
+  }
+}
+
+.hero .container {
+  animation: heroEntrance 1.1s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes heroEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ---------- 04. SCROLL REVEAL ---------- */
+
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(35px) scale(.985);
+  filter: blur(5px);
+  transition:
+    opacity .85s ease,
+    transform .85s cubic-bezier(.2,.75,.25,1),
+    filter .85s ease;
+  transition-delay: var(--motion-delay, 0ms);
+}
+
+.motion-reveal.motion-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.motion-reveal-left {
+  transform: translateX(-45px);
+}
+
+.motion-reveal-right {
+  transform: translateX(45px);
+}
+
+.motion-reveal-zoom {
+  transform: scale(.88);
+}
+
+/* ---------- 05. PREMIUM CARDS ---------- */
+
+.person-card,
+.notice-card,
+.official-service,
+.contact-card,
+.developer-feature-card,
+.faq-item {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform .45s cubic-bezier(.2,.8,.2,1),
+    box-shadow .45s ease,
+    border-color .4s ease;
+}
+
+.person-card::before,
+.notice-card::before,
+.official-service::before,
+.contact-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(
+      125deg,
+      transparent 20%,
+      rgba(201,164,91,.16),
+      transparent 75%
+    );
+  background-size: 220% 100%;
+  transition: opacity .4s ease;
+}
+
+.person-card:hover,
+.notice-card:hover,
+.official-service:hover,
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 48px rgba(5,55,35,.15);
+}
+
+.person-card:hover::before,
+.notice-card:hover::before,
+.official-service:hover::before,
+.contact-card:hover::before {
+  opacity: 1;
+  animation: cardShine 1.1s ease;
+}
+
+@keyframes cardShine {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+
+/* ---------- 06. 3D TILT ---------- */
+
+.motion-tilt {
+  will-change: transform;
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-x, 0deg))
+    rotateY(var(--tilt-y, 0deg))
+    translateY(var(--tilt-up, 0px));
+}
+
+/* ---------- 07. BUTTON EFFECTS ---------- */
+
+button,
+.btn,
+.iconbtn,
+.menu-btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .25s ease,
+    box-shadow .3s ease,
+    filter .3s ease;
+}
+
+button:hover,
+.btn:hover,
+.iconbtn:hover,
+.menu-btn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 8px 25px rgba(8,70,45,.15);
+}
+
+button:active,
+.btn:active,
+.iconbtn:active,
+.menu-btn:active {
+  transform: scale(.96);
+}
+
+.motion-ripple {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(255,255,255,.4);
+  transform: scale(0);
+  animation: motionRipple .65s ease-out forwards;
+}
+
+@keyframes motionRipple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 08. NAVIGATION ---------- */
+
+.header {
+  transition:
+    background .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.header.motion-scrolled {
+  box-shadow: 0 12px 35px rgba(5,45,30,.12);
+}
+
+.navlinks a {
+  position: relative;
+  transition: color .3s ease;
+}
+
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -7px;
+  height: 2px;
+  border-radius: 5px;
+  background: var(--motion-gold);
+  transition: right .3s ease;
+}
+
+.navlinks a:hover::after,
+.navlinks a.active::after {
+  right: 0;
+}
+
+/* ---------- 09. IMAGE EFFECTS ---------- */
+
+img {
+  transition:
+    transform .65s cubic-bezier(.2,.8,.2,1),
+    filter .5s ease;
+}
+
+.brand img:hover {
+  transform: rotate(-5deg) scale(1.07);
+  filter: drop-shadow(0 8px 14px rgba(201,164,91,.3));
+}
+
+/* ---------- 10. SECTION DECORATION ---------- */
+
+.section-head .kicker {
+  display: inline-block;
+  animation: kickerFloat 4s ease-in-out infinite;
+}
+
+@keyframes kickerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.section-head h2 {
+  text-wrap: balance;
+}
+
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #0d6848, #d8b66e);
+  transition: width .5s ease;
+}
+
+.section-head:hover h2::after {
+  width: 110px;
+}
+
+/* ---------- 11. FLOATING PARTICLES ---------- */
+
+#rebmsc-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.motion-particle {
+  position: absolute;
+  bottom: -20px;
+  width: var(--particle-size, 4px);
+  height: var(--particle-size, 4px);
+  border-radius: 50%;
+  background: var(--particle-color, #c9a45b);
+  opacity: 0;
+  box-shadow: 0 0 12px currentColor;
+  animation: particleRise var(--particle-duration, 14s) linear infinite;
+  animation-delay: var(--particle-delay, 0s);
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(.4);
+    opacity: 0;
+  }
+  12% { opacity: .45; }
+  75% { opacity: .25; }
+  100% {
+    transform: translate3d(var(--particle-drift, 35px), -110vh, 0) scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* ---------- 12. POINTER GLOW ---------- */
+
+#rebmsc-pointer-glow {
+  position: fixed;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle,
+    rgba(20,130,88,.09),
+    transparent 70%
+  );
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+/* ---------- 13. POINTER TRAIL ---------- */
+
+.motion-spark {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #c9a45b;
+  box-shadow: 0 0 12px #c9a45b;
+  animation: sparkFade .65s ease-out forwards;
+}
+
+@keyframes sparkFade {
+  to {
+    transform: translate(var(--spark-x), var(--spark-y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ---------- 14. PROGRESS BAR ---------- */
+
+#progress {
+  transform-origin: left;
+  transition: width .12s linear;
+  box-shadow: 0 0 10px rgba(201,164,91,.6);
+}
+
+/* ---------- 15. FAQ ANIMATION ---------- */
+
+.faq-item {
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+.faq-item[open] {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(5,55,35,.08);
+}
+
+.faq-item summary {
+  cursor: pointer;
+}
+
+/* ---------- 16. FOOTER ---------- */
+
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d8b66e,
+    transparent
+  );
+  animation: footerLine 8s linear infinite;
+}
+
+@keyframes footerLine {
+  to { left: 100%; }
+}
+
+/* ---------- 17. DARK MODE SUPPORT ---------- */
+
+body.dark #rebmsc-motion-atmosphere {
+  opacity: .38;
+}
+
+body.dark .person-card:hover,
+body.dark .notice-card:hover,
+body.dark .official-service:hover,
+body.dark .contact-card:hover {
+  box-shadow: 0 20px 45px rgba(0,0,0,.3);
+}
+
+/* ---------- 18. MOBILE OPTIMIZATION ---------- */
+
+@media (max-width: 700px) {
+  .motion-orb {
+    filter: blur(55px);
+    opacity: .09;
+  }
+
+  .motion-reveal {
+    transform: translateY(22px);
+    filter: none;
+  }
+
+  .person-card:hover,
+  .notice-card:hover,
+  .official-service:hover,
+  .contact-card:hover {
+    transform: translateY(-3px);
+  }
+
+  #rebmsc-pointer-glow {
+    display: none;
+  }
+
+  .motion-spark {
+    display: none;
+  }
+}
+
+/* ---------- 19. ACCESSIBILITY ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .motion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+</style>
+
+<script id="rebmsc-ultra-motion-engine">
+(() => {
+  "use strict";
+
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  const isMobile = window.matchMedia(
+    "(max-width: 700px)"
+  ).matches;
+
+  if (reduceMotion) return;
+
+  document.body.classList.add("motion-ready");
+
+  /* ---------- CREATE ATMOSPHERE ---------- */
+
+  const atmosphere = document.createElement("div");
+  atmosphere.id = "rebmsc-motion-atmosphere";
+  atmosphere.innerHTML = `
+    <div class="motion-orb"></div>
+    <div class="motion-orb orb-two"></div>
+    <div class="motion-orb orb-three"></div>
+  `;
+  document.body.prepend(atmosphere);
+
+  /* ---------- CREATE PARTICLES ---------- */
+
+  const particleLayer = document.createElement("div");
+  particleLayer.id = "rebmsc-particles";
+  document.body.appendChild(particleLayer);
+
+  const particleCount = isMobile ? 14 : 30;
+  const particleColors = ["#c9a45b", "#3d9c72", "#d8e8d8"];
+
+  for (let i = 0; i < particleCount; i++) {
+    const particle = document.createElement("span");
+    particle.className = "motion-particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.setProperty(
+      "--particle-size",
+      (2 + Math.random() * 4) + "px"
+    );
+    particle.style.setProperty(
+      "--particle-duration",
+      (10 + Math.random() * 18) + "s"
+    );
+    particle.style.setProperty(
+      "--particle-delay",
+      (-Math.random() * 25) + "s"
+    );
+    particle.style.setProperty(
+      "--particle-drift",
+      (-70 + Math.random() * 140) + "px"
+    );
+    particle.style.setProperty(
+      "--particle-color",
+      particleColors[i % particleColors.length]
+    );
+
+    particleLayer.appendChild(particle);
+  }
+
+  /* ---------- POINTER GLOW ---------- */
+
+  if (!isMobile) {
+    const glow = document.createElement("div");
+    glow.id = "rebmsc-pointer-glow";
+    document.body.appendChild(glow);
+
+    let glowX = -500;
+    let glowY = -500;
+
+    window.addEventListener("pointermove", event => {
+      glowX = event.clientX;
+      glowY = event.clientY;
+
+      glow.style.left = glowX + "px";
+      glow.style.top = glowY + "px";
+      glow.style.opacity = "1";
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", () => {
+      glow.style.opacity = "0";
+    });
+  }
+
+  /* ---------- REVEAL EXISTING CONTENT ---------- */
+
+  const revealSelectors = [
+    ".section-head",
+    ".person-card",
+    ".notice-card",
+    ".official-service",
+    ".contact-card",
+    ".developer-feature-card",
+    ".faq-item",
+    ".academic-card",
+    ".stat-card",
+    ".feature-card"
+  ];
+
+  const revealElements = document.querySelectorAll(
+    revealSelectors.join(",")
+  );
+
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      entry.target.classList.add("motion-visible");
+      revealObserver.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -35px 0px"
+  });
+
+  revealElements.forEach((element, index) => {
+    element.classList.add("motion-reveal");
+    element.style.setProperty(
+      "--motion-delay",
+      (index % 5) * 65 + "ms"
+    );
+
+    revealObserver.observe(element);
+  });
+
+  /* ---------- CARD TILT ---------- */
+
+  if (!isMobile) {
+    const tiltElements = document.querySelectorAll(
+      ".person-card, .notice-card, .official-service, .contact-card"
+    );
+
+    tiltElements.forEach(card => {
+      card.classList.add("motion-tilt");
+
+      card.addEventListener("pointermove", event => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width;
+        const y = (event.clientY - rect.top) / rect.height;
+
+        const rotateY = (x - .5) * 8;
+        const rotateX = (.5 - y) * 8;
+
+        card.style.setProperty("--tilt-x", rotateX + "deg");
+        card.style.setProperty("--tilt-y", rotateY + "deg");
+        card.style.setProperty("--tilt-up", "-3px");
+      });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+        card.style.setProperty("--tilt-up", "0px");
+      });
+    });
+  }
+
+  /* ---------- BUTTON RIPPLE ---------- */
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest(
+      "button, .btn, .iconbtn, .menu-btn"
+    );
+
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const ripple = document.createElement("span");
+
+    const size = Math.max(rect.width, rect.height);
+
+    ripple.className = "motion-ripple";
+    ripple.style.width = size + "px";
+    ripple.style.height = size + "px";
+    ripple.style.left =
+      (event.clientX - rect.left - size / 2) + "px";
+    ripple.style.top =
+      (event.clientY - rect.top - size / 2) + "px";
+
+    button.appendChild(ripple);
+
+    setTimeout(() => ripple.remove(), 700);
+  });
+
+  /* ---------- SCROLL HEADER EFFECT ---------- */
+
+  const header = document.querySelector(".header");
+
+  let lastScroll = -1;
+  let scrollQueued = false;
+
+  function updateMotionScroll() {
+    const current = window.scrollY;
+
+    if (current !== lastScroll) {
+      header?.classList.toggle(
+        "motion-scrolled",
+        current > 30
+      );
+
+      lastScroll = current;
+    }
+
+    scrollQueued = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollQueued) {
+      requestAnimationFrame(updateMotionScroll);
+      scrollQueued = true;
+    }
+  }, { passive: true });
+
+  updateMotionScroll();
+
+  /* ---------- POINTER SPARKS ---------- */
+
+  if (!isMobile) {
+    let lastSpark = 0;
+    let sparkCount = 0;
+    const maxSparks = 18;
+
+    window.addEventListener("pointermove", event => {
+      const now = performance.now();
+
+      if (now - lastSpark < 75) return;
+      if (sparkCount >= maxSparks) return;
+
+      lastSpark = now;
+
+      const spark = document.createElement("span");
+      spark.className = "motion-spark";
+
+      spark.style.left = event.clientX + "px";
+      spark.style.top = event.clientY + "px";
+
+      spark.style.setProperty(
+        "--spark-x",
+        (-12 + Math.random() * 24) + "px"
+      );
+
+      spark.style.setProperty(
+        "--spark-y",
+        (-12 + Math.random() * 24) + "px"
+      );
+
+      document.body.appendChild(spark);
+      sparkCount++;
+
+      setTimeout(() => {
+        spark.remove();
+        sparkCount--;
+      }, 700);
+    }, { passive: true });
+  }
+
+  /* ---------- SMOOTH ANCHOR NAVIGATION ---------- */
+
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", event => {
+      const targetId = link.getAttribute("href");
+      if (!targetId || targetId === "#") return;
+
+      const target = document.querySelector(targetId);
+      if (!target) return;
+
+      event.preventDefault();
+
+      target.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      history.replaceState(null, "", targetId);
+    });
+  });
+
+  /* ---------- DYNAMIC MOTION CYCLES ---------- */
+
+  const motionTargets = document.querySelectorAll(
+    ".person-card, .notice-card, .official-service, .contact-card"
+  );
+
+  motionTargets.forEach((element, index) => {
+    element.style.setProperty(
+      "--motion-delay",
+      (index % 8) * 45 + "ms"
+    );
+
+    element.dataset.motionIndex = String(index + 1);
+  });
+
+  /* ---------- FINISH ---------- */
+
+  document.documentElement.classList.add(
+    "rebmsc-motion-loaded"
+  );
+
+  console.info(
+    "REBMSC Ultra Motion Graphics System initialized."
+  );
+
+})();
+</script>
+
 </body>
 </html>
 
