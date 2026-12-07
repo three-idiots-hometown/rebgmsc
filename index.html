@@ -1128,6 +1128,568 @@ body.dark .contact-card:hover {
 })();
 </script>
 
+  
+<!-- ==========================================
+ REBMSC ULTRA MOTION REFINEMENT V2
+ Add AFTER the previous Ultra Motion System
+ and BEFORE </body>
+========================================== -->
+
+<style id="rebmsc-motion-refinement">
+
+/* 01 — REFINED BACKGROUND */
+
+:root {
+  --refine-green: #0c6949;
+  --refine-gold: #c9a45b;
+  --refine-soft-glow: rgba(17, 116, 79, .075);
+  --refine-card-shadow: 0 14px 40px rgba(8, 53, 36, .075);
+}
+
+body {
+  background-attachment: fixed;
+}
+
+/* Make existing floating particles elegant */
+
+#rebmsc-particles {
+  opacity: .42;
+}
+
+.motion-particle {
+  opacity: .12;
+  box-shadow: 0 0 7px currentColor;
+  filter: blur(.3px);
+  animation-timing-function: cubic-bezier(.35,.05,.65,.95);
+}
+
+/* Hide the old blurred orbs on smaller screens */
+
+@media (max-width: 700px) {
+  .motion-orb {
+    opacity: .045;
+  }
+
+  #rebmsc-particles {
+    opacity: .24;
+  }
+}
+
+/* 02 — SOFT AMBIENT LIGHT */
+
+#rebmsc-refine-light {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: .75;
+}
+
+.refine-light {
+  position: absolute;
+  width: 45vw;
+  height: 45vw;
+  min-width: 180px;
+  min-height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(17, 120, 80, .075),
+    rgba(17, 120, 80, .025) 40%,
+    transparent 72%
+  );
+  animation: refineLightDrift 30s ease-in-out infinite alternate;
+}
+
+.refine-light.light-a {
+  left: -15%;
+  top: 12%;
+}
+
+.refine-light.light-b {
+  right: -18%;
+  top: 48%;
+  background: radial-gradient(
+    circle,
+    rgba(205, 166, 91, .09),
+    transparent 70%
+  );
+  animation-delay: -12s;
+}
+
+.refine-light.light-c {
+  left: 35%;
+  bottom: -25%;
+  animation-delay: -19s;
+}
+
+@keyframes refineLightDrift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(.9);
+  }
+  to {
+    transform: translate3d(4%, 5%, 0) scale(1.12);
+  }
+}
+
+/* 03 — SUBTLE TEXTURE */
+
+#rebmsc-refine-texture {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: .12;
+  background-image:
+    radial-gradient(rgba(30, 75, 54, .18) .55px, transparent .7px);
+  background-size: 7px 7px;
+  mix-blend-mode: multiply;
+}
+
+body.dark #rebmsc-refine-texture {
+  opacity: .045;
+  mix-blend-mode: screen;
+}
+
+/* 04 — CARD DEPTH */
+
+.person-card,
+.notice-card,
+.official-service,
+.contact-card,
+.developer-feature-card,
+.faq-item {
+  border-color: rgba(13, 105, 73, .12);
+  box-shadow: var(--refine-card-shadow);
+  backface-visibility: hidden;
+}
+
+.person-card:hover,
+.notice-card:hover,
+.official-service:hover,
+.contact-card:hover {
+  border-color: rgba(201, 164, 91, .48);
+  box-shadow:
+    0 20px 45px rgba(8, 53, 36, .11),
+    0 0 0 1px rgba(201, 164, 91, .08);
+}
+
+/* 05 — PREMIUM BORDER LIGHT */
+
+.refine-border {
+  position: relative;
+  isolation: isolate;
+}
+
+.refine-border::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(201, 164, 91, .8),
+    rgba(15, 122, 83, .5),
+    transparent
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity .35s ease;
+}
+
+.refine-border:hover::after {
+  opacity: 1;
+}
+
+/* 06 — SECTION BACKGROUND DEPTH */
+
+section {
+  position: relative;
+}
+
+section:not(.hero) {
+  isolation: isolate;
+}
+
+section:not(.hero)::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  left: -120px;
+  top: 18%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--refine-soft-glow),
+    transparent 72%
+  );
+  pointer-events: none;
+  opacity: .8;
+}
+
+/* 07 — HEADING EFFECT */
+
+.section-head h2 {
+  position: relative;
+  display: inline-block;
+}
+
+.section-head h2::after {
+  height: 3px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--refine-green),
+    var(--refine-gold),
+    transparent
+  );
+  box-shadow: 0 0 9px rgba(201,164,91,.2);
+}
+
+/* 08 — PREMIUM BUTTON LIGHT */
+
+.btn,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn::before,
+button::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -65%;
+  width: 35%;
+  height: 260%;
+  pointer-events: none;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.2),
+    transparent
+  );
+  transition: left .65s ease;
+}
+
+.btn:hover::before,
+button:hover::before {
+  left: 140%;
+}
+
+/* 09 — NAVIGATION POLISH */
+
+.navlinks a {
+  transition:
+    color .3s ease,
+    transform .3s ease;
+}
+
+.navlinks a:hover {
+  transform: translateY(-2px);
+}
+
+/* 10 — IMAGE POLISH */
+
+.person-card img,
+.notice-card img,
+.official-service img {
+  transition:
+    transform .7s cubic-bezier(.2,.8,.2,1),
+    filter .5s ease;
+}
+
+.person-card:hover img,
+.notice-card:hover img,
+.official-service:hover img {
+  transform: scale(1.035);
+  filter: saturate(1.08);
+}
+
+/* 11 — HERO PREMIUM LIGHT */
+
+.hero {
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background: conic-gradient(
+    from 0deg,
+    transparent,
+    rgba(255,255,255,.055),
+    transparent 25%
+  );
+  animation: heroHaloRotate 32s linear infinite;
+}
+
+@keyframes heroHaloRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 12 — SCROLL REVEAL POLISH */
+
+.motion-reveal {
+  transition-duration: .9s;
+  transition-timing-function: cubic-bezier(.16,1,.3,1);
+}
+
+.motion-reveal.motion-visible {
+  will-change: auto;
+}
+
+/* 13 — FOOTER LIGHT */
+
+.footer {
+  isolation: isolate;
+}
+
+.footer::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 220px;
+  left: 50%;
+  top: -140px;
+  transform: translateX(-50%);
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(201,164,91,.09),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* 14 — DARK THEME TUNING */
+
+body.dark {
+  --refine-soft-glow: rgba(40, 140, 100, .10);
+  --refine-card-shadow: 0 16px 40px rgba(0,0,0,.22);
+}
+
+body.dark .person-card,
+body.dark .notice-card,
+body.dark .official-service,
+body.dark .contact-card {
+  border-color: rgba(255,255,255,.075);
+}
+
+body.dark .person-card:hover,
+body.dark .notice-card:hover,
+body.dark .official-service:hover,
+body.dark .contact-card:hover {
+  border-color: rgba(201,164,91,.4);
+}
+
+/* 15 — MOBILE REFINEMENT */
+
+@media (max-width: 700px) {
+  .refine-light {
+    opacity: .55;
+  }
+
+  .person-card:hover,
+  .notice-card:hover,
+  .official-service:hover,
+  .contact-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero::before {
+    opacity: .35;
+  }
+
+  #rebmsc-refine-texture {
+    opacity: .06;
+  }
+
+  .motion-tilt {
+    transform: none !important;
+  }
+}
+
+/* 16 — MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  #rebmsc-refine-light,
+  #rebmsc-refine-texture {
+    display: none !important;
+  }
+
+  .motion-particle,
+  .motion-orb,
+  .refine-light {
+    animation: none !important;
+  }
+}
+
+</style>
+
+<script id="rebmsc-motion-refinement-engine">
+(() => {
+  "use strict";
+
+  const reduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  if (reduced) return;
+
+  /* 01 — Add refined light layers */
+
+  const lightLayer = document.createElement("div");
+  lightLayer.id = "rebmsc-refine-light";
+  lightLayer.innerHTML = `
+    <div class="refine-light light-a"></div>
+    <div class="refine-light light-b"></div>
+    <div class="refine-light light-c"></div>
+  `;
+
+  document.body.prepend(lightLayer);
+
+  /* 02 — Add subtle texture */
+
+  const texture = document.createElement("div");
+  texture.id = "rebmsc-refine-texture";
+  document.body.appendChild(texture);
+
+  /* 03 — Add elegant card borders */
+
+  const cards = document.querySelectorAll(
+    ".person-card, .notice-card, .official-service, .contact-card"
+  );
+
+  cards.forEach(card => {
+    card.classList.add("refine-border");
+  });
+
+  /* 04 — Adaptive particle control */
+
+  const particles = document.querySelectorAll(
+    ".motion-particle"
+  );
+
+  const mobile = window.matchMedia(
+    "(max-width: 700px)"
+  ).matches;
+
+  particles.forEach((particle, index) => {
+    particle.style.animationDuration =
+      (mobile ? 18 : 13) + (index % 7) * 2 + "s";
+
+    particle.style.opacity =
+      mobile ? ".10" : ".16";
+  });
+
+  /* 05 — Scroll intensity control */
+
+  let scrollFrame = false;
+
+  function updateScrollEffects() {
+    const scrollY = window.scrollY;
+    const maxScroll =
+      document.documentElement.scrollHeight -
+      window.innerHeight;
+
+    const progress = maxScroll > 0
+      ? Math.min(1, scrollY / maxScroll)
+      : 0;
+
+    document.documentElement.style.setProperty(
+      "--page-scroll-progress",
+      progress.toFixed(3)
+    );
+
+    document.documentElement.style.setProperty(
+      "--page-motion-intensity",
+      (1 - progress * .25).toFixed(3)
+    );
+
+    scrollFrame = false;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (scrollFrame) return;
+
+    scrollFrame = true;
+    requestAnimationFrame(updateScrollEffects);
+  }, { passive: true });
+
+  updateScrollEffects();
+
+  /* 06 — Observe newly revealed sections */
+
+  const sections = document.querySelectorAll(
+    "main section, body > section"
+  );
+
+  if ("IntersectionObserver" in window) {
+    const sectionObserver = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          entry.target.classList.add(
+            "refine-section-visible"
+          );
+
+          sectionObserver.unobserve(entry.target);
+        });
+      },
+      { threshold: .08 }
+    );
+
+    sections.forEach(section => {
+      sectionObserver.observe(section);
+    });
+  }
+
+  /* 07 — Elegant focus effect */
+
+  document.addEventListener("focusin", event => {
+    const target = event.target.closest(
+      "button, a, input, select, textarea"
+    );
+
+    if (target) {
+      target.classList.add("refine-focused");
+    }
+  });
+
+  document.addEventListener("focusout", event => {
+    event.target.classList?.remove("refine-focused");
+  });
+
+  /* 08 — Finish */
+
+  document.documentElement.classList.add(
+    "rebmsc-refinement-active"
+  );
+
+  console.info(
+    "REBMSC Motion Refinement V2 activated."
+  );
+
+})();
+</script>
+
 </body>
 </html>
 
