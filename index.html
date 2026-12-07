@@ -1422,10 +1422,16 @@ button:hover::before {
   overflow: hidden;
 }
 
-.hero::before {
+.hero-inner {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero .hero-inner::before {
   content: "";
   position: absolute;
   inset: -50%;
+  z-index: -1;
   pointer-events: none;
   background: conic-gradient(
     from 0deg,
@@ -1434,7 +1440,7 @@ button:hover::before {
     transparent 25%
   );
   animation: heroHaloRotate 32s linear infinite;
-}
+  }
 
 @keyframes heroHaloRotate {
   to {
@@ -1689,6 +1695,257 @@ body.dark .contact-card:hover {
 
 })();
 </script>
+
+  
+<script>
+(() => {
+  if (window.REBMSC_SMART) return;
+  window.REBMSC_SMART = true;
+
+  const css = document.createElement("style");
+  css.textContent = `
+    #smart-progress {
+      position:fixed;top:0;left:0;height:3px;width:0;
+      background:linear-gradient(90deg,#0b6848,#d8b66e);
+      z-index:99999;pointer-events:none;
+    }
+    #smart-open {
+      position:fixed;right:18px;bottom:18px;z-index:99990;
+      border:0;border-radius:30px;padding:13px 18px;
+      background:#073b2b;color:white;font-weight:800;
+      box-shadow:0 8px 28px #0003;cursor:pointer;
+    }
+    #smart-panel {
+      display:none;position:fixed;right:15px;bottom:75px;
+      width:min(390px,calc(100vw - 30px));
+      max-height:75vh;overflow:auto;z-index:99991;
+      padding:18px;border-radius:20px;
+      background:var(--white,#fff);color:var(--ink,#17251f);
+      border:1px solid var(--line,#ddd);
+      box-shadow:0 20px 60px #0004;
+    }
+    #smart-panel.open{display:block}
+    #smart-panel input {
+      width:100%;padding:12px;border-radius:12px;
+      border:1px solid #aaa;margin:10px 0;
+      background:var(--paper,#f7f8f5);color:inherit;
+    }
+    .smart-result,.smart-action {
+      display:block;width:100%;text-align:left;
+      padding:11px;margin:6px 0;border-radius:11px;
+      border:1px solid var(--line,#ddd);
+      background:var(--paper,#f7f8f5);color:inherit;
+      cursor:pointer;
+    }
+    .smart-result small{display:block;opacity:.65}
+    .smart-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+    .smart-heading{font-size:12px;font-weight:900;opacity:.65;margin-top:16px}
+    #smart-panel button:focus-visible,#smart-panel input:focus-visible{
+      outline:3px solid #c9a45b;outline-offset:2px;
+    }
+    body.smart-contrast{filter:contrast(1.15)}
+    body.smart-reading main{max-width:1000px;margin:auto}
+    @media(max-width:600px){
+      #smart-open{right:12px;bottom:12px}
+      #smart-panel{right:10px;bottom:68px;width:calc(100vw - 20px)}
+    }
+  `;
+  document.head.appendChild(css);
+
+  const progress=document.createElement("div");
+  progress.id="smart-progress";
+  document.body.appendChild(progress);
+
+  const open=document.createElement("button");
+  open.id="smart-open";
+  open.textContent="✦ Smart Center";
+
+  const panel=document.createElement("div");
+  panel.id="smart-panel";
+  panel.innerHTML=`
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <b>REBMSC Smart Center</b>
+      <button id="smart-close" class="smart-action" style="width:auto">✕</button>
+    </div>
+
+    <input id="smart-search" type="search"
+      placeholder="শিক্ষক, নোটিশ, সেবা বা সেকশন খুঁজুন…">
+
+    <div id="smart-results"></div>
+
+    <div class="smart-heading">QUICK ACTIONS</div>
+    <div class="smart-actions">
+      <button class="smart-action" data-do="top">↑ পেজের শুরুতে যান</button>
+      <button class="smart-action" data-do="print">▤ প্রিন্ট / PDF</button>
+      <button class="smart-action" data-do="copy">☎ ফোন নম্বর কপি</button>
+      <button class="smart-action" data-do="save">☆ বর্তমান সেকশন সেভ</button>
+    </div>
+
+    <div class="smart-heading">ACCESSIBILITY STUDIO</div>
+    <div class="smart-actions">
+      <button class="smart-action" data-do="bigger">A+ লেখা বড়</button>
+      <button class="smart-action" data-do="smaller">A− লেখা ছোট</button>
+      <button class="smart-action" data-do="reset">A স্বাভাবিক</button>
+      <button class="smart-action" data-do="contrast">◐ কনট্রাস্ট</button>
+      <button class="smart-action" data-do="reading">▤ পড়ার মোড</button>
+    </div>
+
+    <div class="smart-heading">SAVED SECTIONS</div>
+    <div id="smart-saved"></div>
+
+    <small style="display:block;margin-top:12px;opacity:.65">
+      এই টুলগুলো আপনার ব্রাউজারেই কাজ করে। বুকমার্ক এই ডিভাইসেই সংরক্ষিত থাকে।
+      Ctrl + K চাপলে Smart Center খুলবে।
+    </small>
+  `;
+  document.body.append(open,panel);
+
+  const search=panel.querySelector("#smart-search");
+  const results=panel.querySelector("#smart-results");
+  const savedBox=panel.querySelector("#smart-saved");
+
+  function show(){
+    panel.classList.add("open");
+    search.focus();
+  }
+  function hide(){panel.classList.remove("open")}
+
+  open.onclick=()=>panel.classList.toggle("open");
+  panel.querySelector("#smart-close").onclick=hide;
+
+  document.addEventListener("keydown",e=>{
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+      e.preventDefault();show();
+    }
+    if(e.key==="Escape")hide();
+  });
+
+  function makeIndex(){
+    return [...document.querySelectorAll(
+      "main section[id],.person-card,.notice-card,.official-service,.faq-item"
+    )].map(el=>({
+      el,
+      title:el.querySelector("h1,h2,h3,b,strong,summary")?.textContent?.trim()
+        ||el.textContent.trim().slice(0,70),
+      text:el.textContent.trim(),
+      section:el.closest("section[id]")?.id||el.id,
+      type:el.classList.contains("person-card")?"শিক্ষক":
+        el.classList.contains("notice-card")?"নোটিশ":
+        el.classList.contains("official-service")?"অনলাইন সেবা":"সেকশন"
+    }));
+  }
+
+  let index=makeIndex();
+
+  search.oninput=()=>{
+    const q=search.value.trim().toLocaleLowerCase();
+    results.replaceChildren();
+    if(!q)return;
+
+    const matches=index.filter(x=>
+      (x.title+" "+x.text+" "+x.type).toLocaleLowerCase().includes(q)
+    ).slice(0,12);
+
+    if(!matches.length){
+      results.textContent="কোনো মিল পাওয়া যায়নি।";
+      return;
+    }
+
+    matches.forEach(item=>{
+      const b=document.createElement("button");
+      b.className="smart-result";
+      const title=document.createElement("b");
+      title.textContent=item.title;
+      const small=document.createElement("small");
+      small.textContent=item.type;
+      b.append(title,small);
+      b.onclick=()=>{
+        item.el.scrollIntoView({behavior:"smooth",block:"center"});
+        hide();
+      };
+      results.appendChild(b);
+    });
+  };
+
+  function getBookmarks(){
+    try{return JSON.parse(localStorage.getItem("rebmsc-bookmarks")||"[]")}
+    catch{return []}
+  }
+
+  function renderBookmarks(){
+    savedBox.replaceChildren();
+    getBookmarks().forEach(item=>{
+      const b=document.createElement("button");
+      b.className="smart-action";
+      b.textContent="↗ "+item.title;
+      b.onclick=()=>{
+        document.getElementById(item.id)?.scrollIntoView({behavior:"smooth"});
+        hide();
+      };
+      savedBox.appendChild(b);
+    });
+    if(!getBookmarks().length)savedBox.textContent="এখনো কোনো সেকশন সেভ করা হয়নি।";
+  }
+  renderBookmarks();
+
+  panel.addEventListener("click",async e=>{
+    const action=e.target.closest("[data-do]")?.dataset.do;
+    if(!action)return;
+
+    if(action==="top"){
+      window.scrollTo({top:0,behavior:"smooth"});hide();
+    }
+    if(action==="print")window.print();
+
+    if(action==="copy"){
+      const phone=document.querySelector('a[href^="tel:"]')?.getAttribute("href")?.replace("tel:","");
+      if(phone&&navigator.clipboard){
+        try{await navigator.clipboard.writeText(phone);e.target.textContent="✓ কপি হয়েছে"}
+        catch{e.target.textContent=phone}
+      }
+    }
+
+    if(action==="save"){
+      const sections=[...document.querySelectorAll("main section[id]")];
+      const current=sections.filter(s=>s.getBoundingClientRect().top<innerHeight*.45).pop();
+      if(current){
+        const list=getBookmarks();
+        if(!list.some(x=>x.id===current.id)){
+          list.push({id:current.id,title:current.querySelector("h2")?.textContent.trim()||current.id});
+          localStorage.setItem("rebmsc-bookmarks",JSON.stringify(list));
+        }
+        renderBookmarks();
+      }
+    }
+
+    if(action==="bigger"||action==="smaller"||action==="reset"){
+      let size=Number(localStorage.getItem("rebmsc-font-size")||100);
+      if(action==="bigger")size=Math.min(125,size+5);
+      if(action==="smaller")size=Math.max(90,size-5);
+      if(action==="reset")size=100;
+      document.documentElement.style.fontSize=size+"%";
+      localStorage.setItem("rebmsc-font-size",size);
+    }
+
+    if(action==="contrast")document.body.classList.toggle("smart-contrast");
+    if(action==="reading")document.body.classList.toggle("smart-reading");
+  });
+
+  const oldSize=localStorage.getItem("rebmsc-font-size");
+  if(oldSize)document.documentElement.style.fontSize=oldSize+"%";
+
+  function updateProgress(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.width=(max>0?scrollY/max*100:0)+"%";
+  }
+  window.addEventListener("scroll",updateProgress,{passive:true});
+  window.addEventListener("resize",updateProgress);
+  updateProgress();
+
+  console.info("REBMSC Smart Center activated.");
+})();
+</script>
+
 
 </body>
 </html>
