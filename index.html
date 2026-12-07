@@ -794,5 +794,22 @@ body.dark .official-service:hover{
 
 })();
 </script>
+<style>
+.access-tools {
+  position: static !important;
+  display: flex !important;
+  width: max-content;
+  max-width: calc(100% - 28px);
+  margin: 24px 14px 24px auto !important;
+}
+</style>
 
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const tools = document.querySelector(".access-tools");
+  if (tools) {
+    document.body.appendChild(tools);
+  }
+});
+</script>
 </body></html>
