@@ -1946,6 +1946,256 @@ body.dark .contact-card:hover {
 })();
 </script>
 
+  
+<style id="rebmsc-performance-patch">
+/* =====================================
+   REBMSC PROFESSIONAL MOTION SYSTEM V3
+   Balanced visuals + smoother performance
+===================================== */
+
+/* 1. Smooth page foundation */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background-attachment: scroll !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 2. Keep the original hero image and sweep animation */
+.hero::after {
+  animation-duration: 7s;
+  animation-timing-function: ease-in-out;
+}
+
+/* Never override .hero::before:
+   it may contain the original Shaheed Minar image. */
+
+/* 3. Lightweight reveal animations */
+.motion-reveal {
+  filter: none !important;
+  transition:
+    opacity .45s ease,
+    transform .45s ease !important;
+  will-change: opacity, transform;
+}
+
+.motion-reveal.motion-visible {
+  filter: none !important;
+}
+
+/* 4. Professional card appearance */
+.person-card,
+.notice-card,
+.official-service,
+.contact-card,
+.developer-feature-card,
+.faq-item {
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.065);
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease !important;
+}
+
+/* 5. Subtle 3D effect on capable devices */
+@media (hover: hover) and (pointer: fine) {
+  .person-card:hover,
+  .notice-card:hover,
+  .official-service:hover,
+  .contact-card:hover {
+    transform: perspective(900px)
+               translateY(-5px)
+               rotateX(1deg);
+    box-shadow: 0 13px 28px rgba(0,0,0,.12);
+  }
+
+  .btn:hover,
+  button:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* 6. Button polish */
+.btn,
+button {
+  transition:
+    transform .2s ease,
+    box-shadow .2s ease,
+    background-color .2s ease !important;
+}
+
+.btn:active,
+button:active {
+  transform: scale(.97);
+}
+
+/* 7. Image polish */
+.person-card img,
+.notice-card img,
+.official-service img {
+  transition: transform .35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .person-card:hover img,
+  .notice-card:hover img,
+  .official-service:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* 8. Reduce expensive decorative layers */
+#rebmsc-refine-light,
+#rebmsc-refine-texture,
+#rebmsc-pointer-glow,
+.motion-spark {
+  display: none !important;
+}
+
+/* Keep the original ambient and particle animations,
+   but avoid expensive blur filters. */
+.motion-orb {
+  filter: blur(24px) !important;
+}
+
+/* 9. Professional keyboard focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #2878d0;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 10. Back to Top button */
+#rebmsc-back-top {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 99999;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: #123d70;
+  color: #fff;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(0,0,0,.2);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: .25s ease;
+}
+
+#rebmsc-back-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#rebmsc-back-top:active {
+  transform: scale(.92);
+}
+
+/* 11. Mobile optimization */
+@media (max-width: 800px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-orb {
+    filter: blur(18px) !important;
+  }
+
+  .person-card,
+  .notice-card,
+  .official-service,
+  .contact-card,
+  .developer-feature-card,
+  .faq-item {
+    box-shadow: 0 3px 12px rgba(0,0,0,.06);
+  }
+
+  .person-card:hover,
+  .notice-card:hover,
+  .official-service:hover,
+  .contact-card:hover {
+    transform: none;
+  }
+
+  .person-card img,
+  .notice-card img,
+  .official-service img {
+    transition: none;
+  }
+
+  #rebmsc-back-top {
+    right: 14px;
+    bottom: 16px;
+    width: 43px;
+    height: 43px;
+  }
+}
+
+/* 12. Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+
+<script id="rebmsc-back-top-script">
+(function () {
+  if (document.getElementById("rebmsc-back-top")) return;
+
+  const button = document.createElement("button");
+  button.id = "rebmsc-back-top";
+  button.type = "button";
+  button.setAttribute("aria-label", "Back to top");
+  button.title = "Back to top";
+  button.textContent = "↑";
+  document.body.appendChild(button);
+
+  let scheduled = false;
+
+  function updateButton() {
+    button.classList.toggle("visible", window.scrollY > 450);
+    scheduled = false;
+  }
+
+  window.addEventListener("scroll", function () {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(updateButton);
+    }
+  }, { passive: true });
+
+  button.addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+
+  updateButton();
+})();
+</script>
+
+
 
 </body>
 </html>
