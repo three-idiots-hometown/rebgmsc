@@ -2195,6 +2195,52 @@ textarea:focus-visible {
 })();
 </script>
 
+  
+<style id="rebmsc-multipage-style">
+#main-content > section[hidden] {
+  display: none !important;
+}
+</style>
+
+<script id="rebmsc-multipage-script">
+(function () {
+  const main = document.getElementById("main-content");
+  if (!main) return;
+
+  const pages = Array.from(
+    main.querySelectorAll(":scope > section[id]")
+  );
+
+  function showPage() {
+    const requestedId = decodeURIComponent(
+      window.location.hash.slice(1)
+    );
+
+    const page =
+      pages.find(item => item.id === requestedId) ||
+      pages.find(item => item.id === "home");
+
+    if (!page) return;
+
+    pages.forEach(item => {
+      item.hidden = item !== page;
+      item.setAttribute(
+        "aria-hidden",
+        String(item !== page)
+      );
+    });
+
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener("hashchange", showPage);
+  window.addEventListener("DOMContentLoaded", showPage);
+
+  showPage();
+})();
+</script>
+
+
 
 
 </body>
