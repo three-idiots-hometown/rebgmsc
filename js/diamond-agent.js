@@ -1,7 +1,9 @@
 /* Diamond Agent — REBMSC school assistant ONLY.
    Rajshahi Education Board Govt. Model School & College.
-   All answers are local and school-only; no external AI proxy is used,
-   so this agent can never answer about any other website or topic. */
+   Local school answers + off-topic guard run first. Free-form questions
+   go to the Gemini proxy WITH this school's own system prompt in the
+   systemPrompt field (verified: the proxy honours it per-request), so
+   this agent's identity and knowledge stay purely the school's. */
 (function () {
   "use strict";
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -168,8 +170,37 @@
     return null;
   }
 
-  /* Unknown questions: honest school-only fallback with official links.
-     No external AI is consulted, so answers can never drift off-topic. */
+  /* ---- smart route: Gemini via proxy, school system prompt ---- */
+  var PROXY_URL = "https://script.google.com/macros/s/AKfycbzMQ882GMpSOR7CbgEPPplAbYvP3JmBB4bc9Ol64pS34EqQLQoUEYT8w6oVyzjphTQFHQ/exec";
+  var SCHOOL_SYSTEM_PROMPT = [
+    "You are Diamond Agent, the digital assistant of Rajshahi Education Board Govt. Model School & College (রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজ) ONLY. This student-based website is your home.",
+    "Answer in Bengali (Bangla script), warm and helpful. Keep answers short: 1-4 sentences unless a list is asked. You are a voice agent too: your replies may be spoken aloud, never claim you cannot speak or are text-only.",
+    "School facts: EIIN 134670, School Code 2400, College Code 1701, established 2010, governmentized 18 September 2017, classes 1-12 (school and college together), motto: জ্ঞানই জ্যোতি, শিক্ষাই শক্তি. Address: Airport Road, Shalbagan, Rajshahi-6203. Phone: 01309134670. Email: principal2.rebmsc@gmail.com. Principal: Professor D. SAHADAT HOSSAIN SARKER. 64 teachers, 24 staff. Library about 10,000+ books, computer and science labs, multimedia classrooms, Shaheed Minar, canteen.",
+    "Official website: www.rebmsc.edu.bd. Portals: E-PANEL epanel.rebmsc.edu.bd, admission epanel.rebmsc.edu.bd/admission/Home, results epanel.rebmsc.edu.bd/PublicResults, payment epanel.rebmsc.edu.bd/educarepay/Home, notices www.rebmsc.edu.bd/Notice/AllNotice. This website's pages: home, about, facilities, principal, teachers, staff, students, notices, results, admission, payment, materials (HSC syllabus, routine, uniform), academic, gallery, charter, faq, contact, developer (website developer Habibur Rahman Habib).",
+    "Never invent student data, fees, dates, results, notices or facts you do not know. For dates/fees/results, direct to the notice board or official portal. If you do not know a school fact, say so honestly in Bengali and give the official site or phone.",
+    "You may answer general knowledge and study questions helpfully (you serve students), but your identity is always this school's assistant. Never talk about any other website, shop, products, or unrelated people/groups; politely redirect such questions to school topics.",
+    "If the user asks to go to a page of this website, reply with ONLY: NAVIGATE:<page> where page is one of home, about, facilities, principal, teachers, staff, students, notices, results, admission, payment, materials, academic, gallery, charter, faq, contact, developer."
+  ].join("\n");
+  function askSmart(question) {
+    var ctx = history.slice(-6).map(function (h) { return h.role + ": " + h.text; }).join("\n");
+    var full = (ctx ? "আগের কথোপকথন:\n" + ctx + "\n\n" : "") + "প্রশ্ন: " + question;
+    if (full.length > 1900) full = full.slice(full.length - 1900);
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 25000) : null;
+    return fetch(PROXY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ question: full, systemPrompt: SCHOOL_SYSTEM_PROMPT }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (timer) clearTimeout(timer);
+      var reply = (data && data.reply) ? String(data.reply).trim() : "";
+      if (!reply) throw new Error("empty");
+      return reply;
+    }).catch(function (err) { if (timer) clearTimeout(timer); throw err; });
+  }
+
+  /* Unknown questions: smart school answer; honest fallback if it fails. */
   function fallbackAnswer() {
     return "দুঃখিত, এই প্রশ্নের সঠিক উত্তর আমার কাছে এখন নেই। 🙏 আমি <b>রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজের</b> সহকারী — নোটিশ, ভর্তি, ফলাফল, শিক্ষক, কর্মচারী, পেমেন্ট, সিলেবাস, রুটিন, ইউনিফর্ম, গ্যালারি বা যোগাযোগ নিয়ে জিজ্ঞেস করুন।\nঅফিসিয়াল তথ্যের জন্য: <a target=\"_blank\" rel=\"noopener\" href=\"https://www.rebmsc.edu.bd/\">www.rebmsc.edu.bd</a> · ফোন <a href=\"tel:+8801309134670\">01309134670</a> · ইমেইল principal2.rebmsc@gmail.com";
   }
@@ -191,14 +222,33 @@
       }, 350);
       return;
     }
-    var fb = fallbackAnswer();
     var t2 = addMsg('<span class="da-typing"><i></i><i></i><i></i></span>', "bot");
-    setTimeout(function () {
+    askSmart(q).then(function (reply) {
+      var nav = reply.match(/^NAVIGATE:([a-z]+)\s*$/i);
+      if (nav && PAGES[nav[1].toLowerCase()]) {
+        var dest = nav[1].toLowerCase();
+        t2.innerHTML = "ঠিক আছে! 🚀 <b>" + PAGES[dest][0] + "</b> পেজে নিয়ে যাচ্ছি…";
+        msgs.scrollTop = msgs.scrollHeight;
+        history.push({ role: "Diamond Agent", text: PAGES[dest][0] + " পেজে নিয়ে যাচ্ছি" });
+        speak(t2.innerHTML);
+        setTimeout(function () { window.location.href = url(dest); }, 900);
+        return;
+      }
+      /* Safety net: never let another website's content through. */
+      if (/three idiots|থ্রি ইডিয়ট|hoodie|হুডি|কেদু|গোপাল|birthday corner/i.test(reply)) reply = null;
+      if (!reply) throw new Error("guard");
+      var html = esc(reply).replace(/\n/g, "<br>");
+      t2.innerHTML = html;
+      msgs.scrollTop = msgs.scrollHeight;
+      history.push({ role: "Diamond Agent", text: reply });
+      speak(reply);
+    }).catch(function () {
+      var fb = fallbackAnswer();
       t2.innerHTML = fb;
       msgs.scrollTop = msgs.scrollHeight;
       history.push({ role: "Diamond Agent", text: fb.replace(/<[^>]+>/g, "") });
       speak(fb);
-    }, 350);
+    });
   }
   panel.querySelector("#daForm").addEventListener("submit", function (e) {
     e.preventDefault(); ask(input.value);
