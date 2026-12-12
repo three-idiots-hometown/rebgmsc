@@ -1,11 +1,12 @@
-/* Diamond Agent — REBMSC school assistant. Local answers work offline;
-   open questions may use the school AI proxy. No keys in this file. */
+/* Diamond Agent — REBMSC school assistant ONLY.
+   Rajshahi Education Board Govt. Model School & College.
+   All answers are local and school-only; no external AI proxy is used,
+   so this agent can never answer about any other website or topic. */
 (function () {
   "use strict";
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   
   var BASE = window.SITE_BASE || "";
-  var PROXY = "https://script.google.com/macros/s/AKfycbzMQ882GMpSOR7CbgEPPplAbYvP3JmBB4bc9Ol64pS34EqQLQoUEYT8w6oVyzjphTQFHQ/exec";
   var D = window.SCHOOL_DATA || {};
   var GEM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l4 6-9 12L3 9l4-6Z"/><path d="M3 9h18M12 21 8.5 9 12 3l3.5 6L12 21" fill="none" stroke="#fff" stroke-width="1"/></svg>';
   var ICON = {
@@ -125,11 +126,25 @@
       setTimeout(function () { window.location.href = url(target); }, 900);
       return "ঠিক আছে! 🚀 <b>" + PAGES[target][0] + "</b> পেজে নিয়ে যাচ্ছি…";
     }
+    /* Off-topic guard: this agent serves ONLY this school/college. */
+    if (has(q, ["three idiot", "থ্রি ইডিয়ট", "idiot", "hoodie", "হুডি", "জ্যাকেট", "jacket", "ক্যাপের দাম", "টিশার্ট", "টি-শার্ট", "t-shirt", "কার্টে", "add to cart", "কেদু", "kedu", "গোপাল", "gopal", "পার্থ দাদা", "partho", "জন্মদিন কর্নার", "birthday corner", "মিস্ট্রি গিফট", "mystery gift", "কুইজ অ্যারেনা", "গেমস আর্কেড", "স্টোরের", "store-এর", "দোকানের পণ্য"])) return "দুঃখিত 🙏 আমি শুধু <b>রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজের</b> সহকারী — এই প্রতিষ্ঠানের তথ্যেই সাহায্য করতে পারি। নোটিশ, ভর্তি, ফলাফল, শিক্ষক, পেমেন্ট বা যোগাযোগ নিয়ে জিজ্ঞেস করুন।";
+    if (has(q, ["মোটো", "motto", "স্লোগান", "জ্ঞানই"])) return "প্রতিষ্ঠানের মূলমন্ত্র: <b>“জ্ঞানই জ্যোতি, শিক্ষাই শক্তি”</b>।";
+    if (has(q, ["স্কুলের নাম", "কলেজের নাম", "প্রতিষ্ঠানের নাম"])) return "প্রতিষ্ঠানের নাম <b>রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজ</b> (Rajshahi Education Board Govt. Model School &amp; College), EIIN 134670।";
+    if (has(q, ["ইউনিফর্ম", "uniform", "পোশাক", "ড্রেস"])) return "স্কুল ও কলেজ ইউনিফর্মের তথ্য " + link("materials") + "এ আছে। অফিসিয়াল নোটিশে ইউনিফর্মের ছবি ও বিবরণ দেওয়া আছে।";
+    if (has(q, ["রুটিন", "routine", "সময়সূচি", "ক্লাস কখন"])) return "ক্লাস রুটিনের কাঠামো " + link("materials") + "এ সাজানো আছে। সর্বশেষ রুটিনের জন্য " + link("notices") + "ও অফিসিয়াল নোটিশ বোর্ড দেখুন — আমি অনুমান করে সময় বলি না।";
+    if (has(q, ["ই-প্যানেল", "e-panel", "epanel", "লগইন", "login"])) return "অফিসিয়াল E-PANEL লগইন: <a target=\"_blank\" rel=\"noopener\" href=\"https://epanel.rebmsc.edu.bd/Account/Login\">epanel.rebmsc.edu.bd</a>। শিক্ষার্থী সেবার সব লিংক " + link("students") + "এ আছে।";
+    if (has(q, ["অ্যাপ", "app", "ডাউনলোড"])) return "অফিসিয়াল অ্যাপ ও অনলাইন সেবার লিংক " + link("students") + "এ পাবেন।";
+    if (has(q, ["নাগরিক সনদ", "charter", "সেবার মান"])) return "নাগরিক সনদ " + link("charter") + "এ দেখুন — কোন সেবা কোথায় পাবেন তা সেখানে সাজানো আছে।";
+    if (has(q, ["শহীদ মিনার", "shaheed minar"])) return "ক্যাম্পাসে শহীদ মিনার আছে। ছবি " + link("gallery") + "তে আর সুবিধার বিবরণ " + link("facilities") + "এ দেখুন।";
+    if (has(q, ["ক্যান্টিন", "canteen", "খাবার"])) return "ক্যান্টিনসহ ক্যাম্পাসের সব সুবিধার বিবরণ " + link("facilities") + "এ আছে।";
+    if (has(q, ["পরীক্ষা", "exam", "মূল্যায়ন", "অর্ধবার্ষিক", "বার্ষিক"])) return "সাপ্তাহিক/টিউটোরিয়াল, অর্ধবার্ষিক ও বার্ষিক মূল্যায়নসহ একাডেমিক পদ্ধতি " + link("academic") + "এ বিস্তারিত আছে। পরীক্ষার তারিখ নোটিশ বোর্ডে ঘোষণা হয়।";
+    if (has(q, ["সাহায্য", "help", "কী কী পারো", "কি কি পারো", "মেনু", "অপশন"])) return "আমি এই স্কুলের তথ্যে সাহায্য করি 😊 যেমন: নোটিশ, ভর্তি, ফলাফল, শিক্ষক (৬৪ জন), কর্মচারী, পেমেন্ট, সিলেবাস, রুটিন, ইউনিফর্ম, গ্যালারি, যোগাযোগ। কোনো পেজে যেতে বলুন — যেমন “নোটিশ পেজে যাও”।";
+    if (has(q, ["বিদায়", "bye", "আল্লাহ হাফেজ"])) return "আল্লাহ হাফেজ! 😊 স্কুলের কোনো তথ্য লাগলে আবার আসবেন।";
     if (has(q, ["আসসালামু", "হ্যালো", "হাই", "hello", "hi"])) return "ওয়ালাইকুম আসসালাম! 😊 কেমন আছেন? স্কুলের কোন তথ্য লাগবে বলুন — নোটিশ, ভর্তি, ফলাফল, শিক্ষক সব বলতে পারি।";
     if (has(q, ["eiin", "ইআইআইএন"])) return "প্রতিষ্ঠানের <b>EIIN: 134670</b>। School Code: 2400, College Code: 1701।";
     if (has(q, ["প্রতিষ্ঠা", "কবে তৈরি", "কত সালে", "established"])) return "প্রতিষ্ঠানটি <b>২০১০ সালে</b> প্রতিষ্ঠিত; সরকারিকরণ ১৮ সেপ্টেম্বর ২০১৭। বিস্তারিত " + link("about") + "এ আছে।";
     if (has(q, ["শ্রেণি", "ক্লাস", "class"])) return "এখানে <b>প্রথম থেকে দ্বাদশ শ্রেণি</b> (১ম–১২শ) পর্যন্ত পাঠদান হয় — স্কুল ও কলেজ শাখা একসাথে।";
-    if (has(q, ["ঠিকানা", "কোথায়", "address", "অবস্থিত"])) return "ঠিকানা: <b>Airport Road, Shalbagan, Rajshahi-6203</b>। মানচিত্র ও দিকনির্দেশনা " + link("contact") + "এ পাবেন।";
+    if (has(q, ["ঠিকানা", "স্কুল কোথায়", "কলেজ কোথায়", "address", "অবস্থিত"])) return "ঠিকানা: <b>Airport Road, Shalbagan, Rajshahi-6203</b>। মানচিত্র ও দিকনির্দেশনা " + link("contact") + "এ পাবেন।";
     if (has(q, ["ফোন", "মোবাইল", "নম্বর", "phone", "কল"])) return "ফোন: <b><a href=\"tel:+8801309134670\">01309134670</a></b> · ইমেইল: <a href=\"mailto:principal2.rebmsc@gmail.com\">principal2.rebmsc@gmail.com</a>";
     if (has(q, ["ইমেইল", "email", "মেইল"])) return "ইমেইল: <a href=\"mailto:principal2.rebmsc@gmail.com\">principal2.rebmsc@gmail.com</a> · ফোন: 01309134670";
     if (has(q, ["অধ্যক্ষ", "principal"])) return "অধ্যক্ষ: <b>Professor D. SAHADAT HOSSAIN SARKER</b>। পরিচিতি " + link("principal") + "এ দেখুন।";
@@ -153,22 +168,10 @@
     return null;
   }
 
-  var SYSTEM = "তুমি Diamond Agent, রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজ (REBMSC)-এর বন্ধুসুলভ স্কুল সহকারী। বাংলায় ছোট, স্পষ্ট উত্তর দাও। জানা তথ্য: EIIN 134670, প্রতিষ্ঠা ২০১০, শ্রেণি ১ম-১২শ, ঠিকানা Airport Road Shalbagan Rajshahi-6203, ফোন 01309134670, ইমেইল principal2.rebmsc@gmail.com, অধ্যক্ষ Professor D. SAHADAT HOSSAIN SARKER, শিক্ষক ৬৪ জন, কর্মচারী ২৪ জন, লাইব্রেরিতে ১০,০০০+ বই। কোনো শিক্ষার্থীর ব্যক্তিগত তথ্য, ফলাফল, ফির পরিমাণ বা তারিখ কখনো বানিয়ে বলবে না; না জানলে অফিসিয়াল ওয়েবসাইট rebmsc.edu.bd বা ফোনে যোগাযোগ করতে বলবে।";
-
-  function askAI(question) {
-    var ctrl = ("AbortController" in window) ? new AbortController() : null;
-    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-    var hist = history.slice(-6).map(function (h) { return h.role + ": " + h.text; }).join("\n");
-    return fetch(PROXY, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ question: SYSTEM + "\n\nআগের কথোপকথন:\n" + hist + "\n\nপ্রশ্ন: " + question }),
-      signal: ctrl ? ctrl.signal : undefined
-    }).then(function (r) { return r.json(); }).then(function (j) {
-      if (timer) clearTimeout(timer);
-      if (j && j.reply) return String(j.reply);
-      throw new Error("empty");
-    }).catch(function (e) { if (timer) clearTimeout(timer); throw e; });
+  /* Unknown questions: honest school-only fallback with official links.
+     No external AI is consulted, so answers can never drift off-topic. */
+  function fallbackAnswer() {
+    return "দুঃখিত, এই প্রশ্নের সঠিক উত্তর আমার কাছে এখন নেই। 🙏 আমি <b>রাজশাহী শিক্ষা বোর্ড সরকারি মডেল স্কুল এন্ড কলেজের</b> সহকারী — নোটিশ, ভর্তি, ফলাফল, শিক্ষক, কর্মচারী, পেমেন্ট, সিলেবাস, রুটিন, ইউনিফর্ম, গ্যালারি বা যোগাযোগ নিয়ে জিজ্ঞেস করুন।\nঅফিসিয়াল তথ্যের জন্য: <a target=\"_blank\" rel=\"noopener\" href=\"https://www.rebmsc.edu.bd/\">www.rebmsc.edu.bd</a> · ফোন <a href=\"tel:+8801309134670\">01309134670</a> · ইমেইল principal2.rebmsc@gmail.com";
   }
 
   function ask(raw) {
@@ -188,17 +191,14 @@
       }, 350);
       return;
     }
-    var typing = addMsg('<span class="da-typing"><i></i><i></i><i></i></span>', "bot");
-    askAI(q).then(function (reply) {
-      typing.textContent = reply;
-      history.push({ role: "Diamond Agent", text: reply });
-      speak(reply);
-    }).catch(function () {
-      var fb = "দুঃখিত, এই প্রশ্নের উত্তর আমার কাছে এখন নেই। 🙏 নোটিশ, ভর্তি, ফলাফল, শিক্ষক, পেমেন্ট, যোগাযোগ — এসব জিজ্ঞেস করুন, অথবা ফোন করুন <a href=\"tel:+8801309134670\">01309134670</a> নম্বরে।";
-      typing.innerHTML = fb;
+    var fb = fallbackAnswer();
+    var t2 = addMsg('<span class="da-typing"><i></i><i></i><i></i></span>', "bot");
+    setTimeout(function () {
+      t2.innerHTML = fb;
+      msgs.scrollTop = msgs.scrollHeight;
       history.push({ role: "Diamond Agent", text: fb.replace(/<[^>]+>/g, "") });
       speak(fb);
-    }).then(function () { msgs.scrollTop = msgs.scrollHeight; });
+    }, 350);
   }
   panel.querySelector("#daForm").addEventListener("submit", function (e) {
     e.preventDefault(); ask(input.value);
